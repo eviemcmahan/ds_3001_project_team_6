@@ -1,12 +1,18 @@
 # DS 3001 Semester Project
 
-Fork this repository once for your team and use the fork as the single record of your semester project.
-
 ## Project information
 
 - **Project title:** Predicting Division I Men's Basketball Transfer Portal Starters
 - **Team members:** Aurea McIntosh, Zoe Edelblum, Evie McMahan
 - **Repository URL:** https://github.com/eviemcmahan/ds_3001_project_team_6
+
+## Project summary
+
+**Question:** Which performance statistics from a Division I men's basketball transfer's prior school best predict whether he starts more than half of his games at his new school, and do they predict it more accurately than ESPN's preseason transfer rankings?
+
+**Data:** Player season statistics for the 2019-20 through 2025-26 seasons from the College Basketball Data API and ESPN's preseason transfer rankings for the 2021-22 through 2025-26 classes. Each observation is one Division I transfer (2021 to 2026 seasons) who played at least 5 games at his new school.
+
+**Approach:** We build the transfer dataset, create per-game prior-season features, select features with a lasso and bootstrap stability selection, and compare k-nearest neighbors, lasso logistic regression, and a random forest using grouped, stratified cross-validation. We held out the 2026 season as the test set.
 
 ## Repository structure
 
@@ -16,29 +22,20 @@ Fork this repository once for your team and use the fork as the single record of
 ├── notebook.ipynb
 ├── final_report.docx
 └── data/
-    └── README.md
+    ├── README.md
+    ├── espn_preseason_rankings.csv
+    └── player_stats_2020.csv ... player_stats_2026.csv
 ```
 
 - `notebook.ipynb` is the primary notebook. It runs from beginning to end
-  and reproduce the results reported in `final_report.docx`.
-- `final_report.docx` is the required report template. Complete it without
-  changing the filename.
-- `data/` contains the data needed to reproduce the analysis or instructions
-  for obtaining data that cannot be included in the repository.
+  and reproduces the results reported in `final_report.docx`.
+- `final_report.docx` is the project report.
+- `data/` contains all of the data needed to reproduce the analysis. See
+  `data/README.md` for the original sources and how the files were collected.
 
-## Getting started
+## How to run the notebook
 
-1. Fork this repository and clone your team's fork.
-2. Replace the project-information placeholders above and in `notebook.ipynb`.
-3. Add your data or complete access instructions in `data/README.md`.
-4. Develop the complete analysis in `notebook.ipynb` using regular,
-   descriptive Git commits.
-5. Complete `final_report.docx` from the included template and keep it in the
-   repository.
+1. Clone this repository and open the project folder.
+2. Restart the kernel and run every cell from beginning to end.
 
-## Before submission
-
-- Restart the notebook kernel and run every cell from beginning to end.
-- Confirm that the report links to the repository, `notebook.ipynb`, and the
-  data or stable data-access instructions.
-- Confirm that all required project files are committed and pushed.
+**Please be patient: the notebook takes a while to load and run.** The slowest steps are the random forest grid search (700 model fits) and the lasso bootstrap resampling. A full run takes around 15 minutes or more. Becuase the random steps use a fixed seed, so all fulls run provide the same results.
