@@ -10,7 +10,9 @@
 
 **Question:** Which performance statistics from a Division I men's basketball transfer's prior school best predict whether he starts more than half of his games at his new school, and do they predict it more accurately than ESPN's preseason transfer rankings?
 
-**Data:** We downloaded the files utilized for our main dataset as a zip file from the College Basketball Data API website using CLI on September 20th. We then converted these files from JSON to CSV files to make it simpler to look through the data. We combined player season statistics for the 2019-20 through 2025-26 seasons into a dataset and ESPN's preseason transfer rankings for the 2021-22 through 2025-26 classes into another dataset. Each observation is one Division I transfer (2021 to 2026 seasons) who played at least 5 games at his new school.
+**Data:** We used player season statistics for the 2019-20 through 2025-26 seasons from the College Basketball Data API and ESPN's preseason transfer rankings for the 2021-22 through 2025-26 classes. Each observation is one Division I transfer (2021 to 2026 seasons) who played at least 5 games at his new school.
+
+
 
 **Approach:** We build the transfer dataset, create per-game prior-season features, select features with a lasso and bootstrap stability selection, and compare k-nearest neighbors, lasso logistic regression, and a random forest using grouped, stratified cross-validation. We held out the 2026 season as the test set.
 
