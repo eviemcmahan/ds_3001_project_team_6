@@ -40,4 +40,4 @@
 1. Clone this repository and open the project folder.
 2. Restart the kernel and run every cell from beginning to end.
 
-**Please be patient!! The notebook takes a while to load and run.** The slowest steps are the random forest grid search and the lasso bootstrap resampling. Running all takes around 15 minutes or more. Becuase the random steps use a fixed seed, all full runs will give you the same results.
+**Please be patient!! The notebook takes a while to load and run.** The slowest steps are the random forest grid search and the lasso bootstrap resampling. Running all takes around 30 minutes or more. Becuase the random steps use a fixed seed, all full runs will give you the same results.
